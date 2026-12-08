@@ -10,6 +10,7 @@ repo = "https://github.com/drbergman-lab/BergmanLabRegistry"
 3c374bc7-7384-4f83-8ca0-87b8c727e6ff = { name = "pcvct", path = "P/pcvct" }
 3e3f2270-f616-47a3-a2d7-3d5e12f50e92 = { name = "SmoreFit", path = "S/SmoreFit" }
 515ed340-d2f8-4e13-b70e-c9ebab3e992f = { name = "PhysiCellECMCreator", path = "P/PhysiCellECMCreator" }
+54fc3e36-1020-4da9-ba54-00810620a75a = { name = "DocumenterTiers", path = "D/DocumenterTiers" }
 5c232813-7b28-4e6f-a96c-e027eca8fd3b = { name = "SmoreBase", path = "S/SmoreBase" }
 61ac5edc-a73d-4441-b68d-d9b510422d04 = { name = "PhysiCellOutput", path = "P/PhysiCellOutput" }
 6350f8a7-223e-46b9-a8d9-8cdf5ad5c457 = { name = "SmoreExamples", path = "S/SmoreExamples" }
