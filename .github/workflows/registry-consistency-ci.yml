@@ -14,9 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - '1.10'
+          - 'lts'
           - '1.11'
-          # - '1.12' # Uncomment this once Julia 1.12 is released
+          - '1.12' # PhysiCellDashboard requires Julia 1.12
+          - '1'
           # - 'nightly' # TODO: uncomment this line
         os:
           - ubuntu-latest
