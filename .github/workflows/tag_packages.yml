@@ -10,57 +10,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # full history so every commit in a multi-commit push can be diffed
+          fetch-depth: 2
       - name: Dispatch to changed packages
         env:
           GH_TOKEN: ${{ secrets.TAGBOT_PAT }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.sha }}
         run: |
-          set -euo pipefail
-
-          # Compare against the commit before this push, so that pushes of several commits are all covered.
-          # A new branch (all-zeros before) or a force push (before no longer in history) falls back to HEAD~1.
-          if [ -z "${BEFORE}" ] || [ "${BEFORE}" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
-            echo "::notice::No usable previous commit for this push; comparing ${AFTER} with its parent only."
-            BEFORE="$(git rev-parse "${AFTER}~1")"
-          fi
-
-          # Package folders (e.g. P/PhysiCellOutput) whose Package.toml or Versions.toml changed.
-          pkg_dirs=$(git diff --name-only "${BEFORE}" "${AFTER}" | { grep -E '(^|/)(Package|Versions)\.toml$' || true; } | xargs -r -n1 dirname | sort -u)
-
-          # Read each package's GitHub repo from its Package.toml (repo names do not always match package names,
-          # e.g. pcvct lives in PhysiCellModelManager.jl, and some URLs end in .git).
-          repos=""
-          failed=0
-          for dir in ${pkg_dirs}; do
-            toml="${dir}/Package.toml"
-            if [ ! -f "${toml}" ]; then
-              echo "::warning::${toml} not found; skipping ${dir}."
-              continue
-            fi
-            url=$(sed -n 's/^repo *= *"\(.*\)" *$/\1/p' "${toml}" | head -n1)
-            repo="${url#https://github.com/}"
-            repo="${repo%.git}"
-            if [ -z "${url}" ] || [ "${repo}" = "${url}" ]; then
-              echo "::error::Could not read a https://github.com/ repo URL from ${toml} (got '${url}')."
-              failed=1
-              continue
-            fi
-            repos="${repos}${repo}"$'\n'
+          git diff --name-only HEAD~1 HEAD | grep 'Package.toml\|Versions.toml' | \
+          sed 's|.*/\([^/]*\)/[^/]*$|\1|' | sort -u | while read pkg; do
+            gh api repos/drbergman-lab/${pkg}.jl/dispatches \
+              -f event_type=TagBot
           done
-
-          if [ -n "${repos}" ] && [ -z "${GH_TOKEN}" ]; then
-            echo "::error::The TAGBOT_PAT secret is missing or empty, so TagBot cannot be triggered."
-            exit 1
-          fi
-
-          for repo in $(printf '%s' "${repos}" | sort -u); do
-            echo "Dispatching TagBot to ${repo}"
-            if ! gh api "repos/${repo}/dispatches" -f event_type=TagBot; then
-              echo "::error::TagBot dispatch to ${repo} failed. Check that TAGBOT_PAT has not expired and can access ${repo}."
-              failed=1
-            fi
-          done
-
-          exit "${failed}"
