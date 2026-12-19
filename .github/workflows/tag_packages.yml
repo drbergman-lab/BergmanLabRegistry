@@ -18,5 +18,5 @@ jobs:
           git diff --name-only HEAD~1 HEAD | grep 'Package.toml\|Versions.toml' | \
           sed 's|.*/\([^/]*\)/[^/]*$|\1|' | sort -u | while read pkg; do
             gh api repos/drbergman-lab/${pkg}.jl/dispatches \
-              -f event_type=TagBot || true
+              -f event_type=TagBot
           done
