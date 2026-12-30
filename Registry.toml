@@ -18,6 +18,7 @@ repo = "https://github.com/drbergman-lab/BergmanLabRegistry"
 86d85d88-53ee-45e5-ab94-7126e16ea410 = { name = "SpaceTimeCorrelations", path = "S/SpaceTimeCorrelations" }
 b5316104-0607-4250-a2f2-009686a1a11b = { name = "Montage", path = "M/Montage" }
 bad69253-e2d7-49f9-a0cf-2fd158c7c32b = { name = "PhysiCellXMLRules", path = "P/PhysiCellXMLRules" }
+c7809309-64f3-4698-bfc4-60f6a27be41f = { name = "BehaviorRules", path = "B/BehaviorRules" }
 d81fb6a0-5078-47e9-a8db-0b9e17be484b = { name = "PhysiCellDashboard", path = "P/PhysiCellDashboard" }
 e7eb48ec-b579-45a0-95a9-d3ff6f1a9ad4 = { name = "CellPhases", path = "C/CellPhases" }
 eac91067-0c6e-4a29-b848-3b4e7cf67017 = { name = "PhysiCellCellCreator", path = "P/PhysiCellCellCreator" }
