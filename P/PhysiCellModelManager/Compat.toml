@@ -4,9 +4,7 @@ Compat = "4.16.0-4"
 DataFrames = "1"
 Distributions = "0.25"
 Downloads = "1"
-FFTW = "1"
 Glob = "1"
-GlobalSensitivity = "2"
 Graphs = "1.12.0-1"
 LightXML = "0.9"
 MacroTools = "0.5.16-0.5"
@@ -49,10 +47,14 @@ JSON3 = "1.14.1-1"
 ["0-0.6.1"]
 PairCorrelationFunction = "0.0.11"
 
+["0-0.6.4"]
+FFTW = "1"
+GlobalSensitivity = "2"
+
 ["0.1.6"]
 PhysiCellECMCreator = "0.0.8"
 
-["0.1.6-0"]
+["0.1.6-0.6.4"]
 LinearAlgebra = "1.10.0-1"
 
 ["0.1.7-0.6.1"]
@@ -84,6 +86,8 @@ ModelManager = "0.7"
 
 ["0.3.1-0"]
 Parameters = "0.12-0.13"
+
+["0.3.1-0.6.4"]
 PhysiCellXMLRules = "0.0.9-0.3"
 
 ["0.3.3-0.3"]
@@ -117,3 +121,6 @@ PhysiCellECMCreator = ["0.0.9", "0.1"]
 
 ["0.6.4-0"]
 ModelManager = "0.12.5-0.12"
+
+["0.6.5-0"]
+PhysiCellXMLRules = "0.5"

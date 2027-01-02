@@ -6,12 +6,9 @@ DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
 Downloads = "f43a241f-c20a-4ad4-852c-f6b1247861c6"
-FFTW = "7a1cc6ca-52ef-59f5-83cd-3a7055c09341"
 Glob = "c27321d9-0574-5035-807b-f59d2c89b15c"
-GlobalSensitivity = "af5da776-676b-467e-8baf-acd8249e4f0f"
 Graphs = "86223c79-3864-5bf0-83f7-82e725a168b6"
 LightXML = "9c8b4983-aa76-5018-a973-4c85ecc9e179"
-LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 MacroTools = "1914dd2f-81c6-5fcd-8719-6d5c9610ff09"
 MetaGraphsNext = "fa8bd995-216d-47f1-8a91-f3b68fbeb377"
 PairCorrelationFunction = "1da3c5ec-5de6-497d-83f1-8bbf7fdc92ec"
@@ -39,6 +36,11 @@ JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
 
 ["0-0.6.2"]
 MAT = "23992714-dd62-5051-b70f-ba57cb901cac"
+
+["0-0.6.4"]
+FFTW = "7a1cc6ca-52ef-59f5-83cd-3a7055c09341"
+GlobalSensitivity = "af5da776-676b-467e-8baf-acd8249e4f0f"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 
 ["0.3-0"]
 ModelManager = "2cc58058-5792-4be5-9801-0e92bd3a2373"
